@@ -1,0 +1,31 @@
+# 构建产物
+build/
+bin/
+.gradle/
+.wpilib/
+*.pdb
+*.ilk
+*.exp
+*.dll
+*.so
+*.dylib
+*.class
+*.jar
+
+# 系统/编辑器
+.DS_Store
+Thumbs.db
+.vscode/
+.settings/
+.project
+.classpath
+imgui.ini
+networktables.json
+*.log
+
+# 临时
+*.tmp
+~$*
+
+# 保留 gradle wrapper（构建必需）
+!**/gradle/wrapper/gradle-wrapper.jar
