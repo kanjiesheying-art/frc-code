@@ -6,6 +6,7 @@ import com.ctre.phoenix6.signals.InvertedValue;
 import com.ctre.phoenix6.signals.NeutralModeValue;
 import edu.wpi.first.wpilibj.DriverStation;
 import static frc.robot.RobotConstants.TankConstants.*;
+import frc.robot.RobotConstants;
 
 /** TalonFX实车实现。可选同侧第二台，逐台配置方向；不是CTRE Follower模式。 */
 public class TankIOReal implements TankIO {
@@ -34,7 +35,7 @@ public class TankIOReal implements TankIO {
                                                : InvertedValue.CounterClockwise_Positive;
         config.MotorOutput.NeutralMode = NeutralModeValue.Brake;
         config.CurrentLimits.StatorCurrentLimitEnable = true;
-        config.CurrentLimits.StatorCurrentLimit = STATOR_LIMIT_AMPS;
+        config.CurrentLimits.StatorCurrentLimit = RobotConstants.STATOR_LIMIT_AMPS;
         var status = motor.getConfigurator().apply(config); // 只初始化时配置，不每20ms重发
         if (!status.isOK()) throw new IllegalStateException("TalonFX配置失败 ID="+id+": "+status);
         return motor;

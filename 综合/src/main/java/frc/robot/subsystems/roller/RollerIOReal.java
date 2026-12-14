@@ -1,7 +1,7 @@
 package frc.robot.subsystems.roller;
 import com.ctre.phoenix6.hardware.TalonFX;
 import com.ctre.phoenix6.configs.TalonFXConfiguration;
-import frc.robot.Constants;
+import frc.robot.RobotConstants;
 /** 实车滚轮示例。方向、限流应按实际机构重新核对。 */
 public class RollerIOReal implements RollerIO {
   private final TalonFX motor;
@@ -10,7 +10,7 @@ public class RollerIOReal implements RollerIO {
     motor=new TalonFX(canId);
     var config=new TalonFXConfiguration();
     config.CurrentLimits.StatorCurrentLimitEnable=true;
-    config.CurrentLimits.StatorCurrentLimit=Constants.STATOR_LIMIT_AMPS;
+    config.CurrentLimits.StatorCurrentLimit=RobotConstants.STATOR_LIMIT_AMPS;
     var result=motor.getConfigurator().apply(config);
     if (!result.isOK()) throw new IllegalStateException("滚轮配置失败: "+result);
   }
