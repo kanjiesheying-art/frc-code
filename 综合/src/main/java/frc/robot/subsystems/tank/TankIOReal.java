@@ -13,6 +13,8 @@ public class TankIOReal implements TankIO {
     private final TalonFX left, right, leftSecond, rightSecond;
     private final com.ctre.phoenix6.StatusSignal<edu.wpi.first.units.measure.AngularVelocity> lv, rv;
     private double leftRequest, rightRequest;
+    private int consecutiveFeedbackFailures;
+    private boolean feedbackFaultReported;
     public TankIOReal() {
         // 构造前检查重复地址，避免两个变量误指同一台TalonFX。
         int[] ids = {LEFT_ID, RIGHT_ID, LEFT_SECOND_ID, RIGHT_SECOND_ID};
@@ -50,10 +52,19 @@ public class TankIOReal implements TankIO {
         var status = BaseStatusSignal.refreshAll(lv,rv);
         inputs.feedbackOK=status.isOK();
         if (!inputs.feedbackOK) {
+            // 短暂通信错误不应退出 Robot 周期；先停车、保留故障状态并限频报告。
             stop();
-            DriverStation.reportError("底盘反馈失效，停止输出: "+status,false);
-            throw new IllegalStateException("底盘反馈失效");
+            inputs.leftRequest=0; inputs.rightRequest=0;
+            inputs.leftMotorRps=0; inputs.rightMotorRps=0;
+            consecutiveFeedbackFailures++;
+            if (!feedbackFaultReported || consecutiveFeedbackFailures % 50 == 0) {
+                DriverStation.reportError("底盘反馈失效，已请求停止输出（连续失败 "+consecutiveFeedbackFailures+" 次）: "+status,false);
+                feedbackFaultReported=true;
+            }
+            return;
         }
+        consecutiveFeedbackFailures=0;
+        feedbackFaultReported=false;
         inputs.leftRequest=leftRequest; inputs.rightRequest=rightRequest;
         inputs.leftMotorRps=lv.getValueAsDouble(); inputs.rightMotorRps=rv.getValueAsDouble();
         // 这里只读取主电机速度，不代表已监控可选第二台的所有故障。
