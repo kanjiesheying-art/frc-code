@@ -15,6 +15,7 @@ public class TankIOReal implements TankIO {
     private double leftRequest, rightRequest;
     private int consecutiveFeedbackFailures;
     private boolean feedbackFaultReported;
+    private boolean feedbackHealthy = false;
     public TankIOReal() {
         // 构造前检查重复地址，避免两个变量误指同一台TalonFX。
         int[] ids = {LEFT_ID, RIGHT_ID, LEFT_SECOND_ID, RIGHT_SECOND_ID};
@@ -43,6 +44,8 @@ public class TankIOReal implements TankIO {
         return motor;
     }
     @Override public void setOutputs(double l, double r) {
+        // 反馈未确认有效时，周期命令也不能重新启动底盘。
+        if (!feedbackHealthy) { l=0; r=0; }
         leftRequest=l; rightRequest=r; // 保存请求，用于仪表盘对比
         left.set(l); right.set(r); // set是占空比输出，不保证实际转速
         if (leftSecond!=null) leftSecond.set(l);
@@ -51,6 +54,7 @@ public class TankIOReal implements TankIO {
     @Override public void updateInputs(TankIOInputs inputs) {
         var status = BaseStatusSignal.refreshAll(lv,rv);
         inputs.feedbackOK=status.isOK();
+        feedbackHealthy=inputs.feedbackOK;
         if (!inputs.feedbackOK) {
             // 短暂通信错误不应退出 Robot 周期；先停车、保留故障状态并限频报告。
             stop();
