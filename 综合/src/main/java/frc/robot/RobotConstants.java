@@ -26,7 +26,7 @@ public final class RobotConstants {
         public static final boolean RIGHT_INVERTED = true;
         public static final boolean LEFT_SECOND_INVERTED = false;
         public static final boolean RIGHT_SECOND_INVERTED = true;
-        public static final double OUTPUT_LIMIT = 0.15;
+        public static final double OUTPUT_LIMIT = 0.40;
         public static final double SINGLE_TEST_OUTPUT = 0.06;
         public static final double TEST_SECONDS = 1.0;
     }
