@@ -4,7 +4,7 @@ import edu.wpi.first.wpilibj.DriverStation;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
-/** 一个类，两个实例：Intake 和 Shooter 分别拥有硬件和命令占用权。 */
+/** 左吸取、右吸取、发射各用一个实例，每个实例独立占用对应电机。 */
 public class RollerSubsystem extends SubsystemBase {
   private final String label;
   private final RollerIO io;
@@ -14,7 +14,7 @@ public class RollerSubsystem extends SubsystemBase {
   public void stop() { io.setOutput(0); }
   public Command runAt(double output) {
     // runEnd 自动要求当前 Subsystem；结束或被打断时归零。
-    return runEnd(() -> io.setOutput(MathUtil.clamp(output,-frc.robot.RobotConstants.ROLLER_LIMIT,frc.robot.RobotConstants.ROLLER_LIMIT)),this::stop);
+    return runEnd(() -> setOutput(output), this::stop);
   }
   @Override public void periodic() {
     if (!DriverStation.isEnabled()) stop();
