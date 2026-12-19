@@ -9,9 +9,9 @@ public final class RobotConstants {
     public static final double DEADBAND = 0.08;
     public static final int INTAKE_ID = 4;
     public static final int SHOOTER_ID = 7;
-    public static final double INTAKE_OUTPUT = 0.20;
+    public static final double INTAKE_OUTPUT = 0.8;
     public static final double SHOOTER_OUTPUT = 0.20;
-    public static final double ROLLER_LIMIT = 0.25;
+    public static final double ROLLER_LIMIT = 1.0;
     public static final double AUTO_OUTPUT = 0.15;
     public static final double AUTO_SECONDS = 1.0;
     public static final double STATOR_LIMIT_AMPS = 20.0;
